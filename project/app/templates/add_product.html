@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+
+<h2 style="text-align:center; margin-top:30px;">Add New Product</h2>
+
+{% if messages %}
+<script>
+    {% for message in messages %}
+        alert("{{ message|escapejs }}");
+    {% endfor %}
+</script>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data" style="width:400px; margin:20px auto;">
+    {% csrf_token %}
+    <label>Name:</label><br>
+    <input type="text" name="name" placeholder="Product Name" required style="width:100%; padding:8px; margin:5px 0;"><br>
+
+    <label>Description:</label><br>
+    <textarea name="description" placeholder="Product Description" required style="width:100%; padding:8px; margin:5px 0;"></textarea><br>
+
+    <label>Price:</label><br>
+    <input type="number" name="price" placeholder="Product Price" step="0.01" required style="width:100%; padding:8px; margin:5px 0;"><br>
+
+    <label>Image:</label><br>
+    <input type="file" name="image" style="width:100%; padding:8px; margin:5px 0;"><br>
+
+    <button type="submit" style="padding:10px 20px; background:green; color:white; border:none; cursor:pointer;">Add Product</button>
+</form>
+
+{% endblock %}
